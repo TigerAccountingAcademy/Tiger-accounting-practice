@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>body{margin:0}</style>
+<title>TIGER Accounting Academy</title>
+<meta name="claude:search" content="Interactive accounting practice site for high school and university students. Work as a bookkeeper from source documents to financial statements, and practise journal entries, statements, ratios and exam questions with instant feedback.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Practical accounting training for high school and university students: bookkeeper simulator, financial statements, journals, ratios and exam practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* layout: sticky tab nav, one view at a time, two columns that stack on phones */
+:root{--bg:#f3f7f6;--card:#fff;--ink:#102523;--muted:#536b68;--line:#d3e1de;--teal:#0f766e;--teal-ink:#0b5d57;--on-teal:#fff;--tint:#e4f3f0;--gold:#f59e0b;--on-gold:#1c1400;--good:#156f37;--good-bg:#dcf5e4;--bad:#a61b1b;--bad-bg:#fde5e5;--warn-bg:#fff2cc;--warn:#7a4b00;--doc:#fffdf6;
+--head:'Space Grotesk',system-ui,sans-serif;--body:'Inter',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1514;--card:#12211f;--ink:#e6f1ef;--muted:#9ab3af;--line:#27403c;--teal:#2dd4bf;--teal-ink:#6ee7d8;--on-teal:#042b27;--tint:#16332f;--gold:#fbbf24;--on-gold:#1c1400;--good:#86efac;--good-bg:#123320;--bad:#fca5a5;--bad-bg:#3b1717;--warn-bg:#35290b;--warn:#fcd34d;--doc:#1a2624;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b1514;--card:#12211f;--ink:#e6f1ef;--muted:#9ab3af;--line:#27403c;--teal:#2dd4bf;--teal-ink:#6ee7d8;--on-teal:#042b27;--tint:#16332f;--gold:#fbbf24;--on-gold:#1c1400;--good:#86efac;--good-bg:#123320;--bad:#fca5a5;--bad-bg:#3b1717;--warn-bg:#35290b;--warn:#fcd34d;--doc:#1a2624;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);line-height:1.15;text-wrap:balance;margin:0 0 10px}
+h1{font-size:clamp(32px,5.5vw,54px)}h2{font-size:26px}h3{font-size:18px;margin-top:6px}
+p{margin:0 0 12px}.muted{color:var(--muted)}.small{font-size:13px}
+button,input,select{font:inherit;color:inherit}
+.brand{display:flex;gap:10px;align-items:center;padding-block:14px;font:700 18px var(--head)}
+.stripes{width:28px;height:28px;border-radius:7px;background:repeating-linear-gradient(115deg,var(--gold) 0 6px,#111 6px 10px)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--card);border-block:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:12;background:var(--bg)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{padding:12px 11px;color:var(--muted);text-decoration:none;font-weight:600;white-space:nowrap;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--gold)}
+main{padding-block:26px 40px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;min-width:0}
+.stack{display:grid;gap:18px;min-width:0}
+.btn{display:inline-block;border:1px solid var(--teal);background:var(--teal);color:var(--on-teal);border-radius:8px;padding:9px 15px;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.alt{background:transparent;color:var(--teal-ink)}.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--on-gold)}
+.btn:hover{filter:brightness(1.08)}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
+label{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+input,select{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0}
+.fb{border-radius:8px;padding:11px 13px;margin-top:12px;background:var(--warn-bg);color:var(--warn);font-weight:600}
+.fb.good{background:var(--good-bg);color:var(--good)}.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n,th.n{text-align:right}th{font-size:12px;color:var(--muted)}
+tr.sec td{font-weight:700;background:var(--tint)}tr.tot td{font-weight:700;border-bottom:2px solid var(--ink)}
+td input{min-width:90px;text-align:right}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;margin-bottom:28px}
+.eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:8px;align-items:center;text-align:center;font-variant-numeric:tabular-nums}
+.eq div{background:var(--tint);border-radius:8px;padding:10px 4px;min-width:0}.eq div b{display:block;font:700 clamp(17px,3vw,24px) var(--head)}.eq span{font:700 22px var(--head)}
+.stat b{display:block;font:700 28px var(--head);font-variant-numeric:tabular-nums}
+a.card{color:inherit;text-decoration:none}a.card:hover{border-color:var(--teal)}
+.bar{height:10px;border-radius:9px;background:var(--tint);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--gold)}
+.doc{background:var(--doc);border:1px dashed var(--muted);border-radius:4px;padding:18px;margin:12px 0}
+.doc header{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:6px;margin-bottom:10px;font:700 14px var(--head)}
+.tacc{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.t{font-size:13px;font-variant-numeric:tabular-nums}.t h4{margin:0;text-align:center;border-bottom:2px solid var(--ink);padding-bottom:3px}
+.t div{display:grid;grid-template-columns:1fr 1fr}.t span{padding:2px 6px;text-align:right}.t span:first-child{border-right:2px solid var(--ink);text-align:left}
+.choices{display:grid;gap:8px}.choice{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:11px;text-align:left;cursor:pointer}
+.choice[aria-pressed="true"]{border-color:var(--teal);background:var(--tint);font-weight:700}
+details{border-bottom:1px solid var(--line);padding:10px 0}summary{cursor:pointer;font:700 17px var(--head)}details>*:not(summary){margin-top:10px}
+footer{border-top:1px solid var(--line);padding-block:20px;color:var(--muted);font-size:13px}
+@media(max-width:820px){.grid,.hero,.three{grid-template-columns:minmax(0,1fr)}.card{padding:16px}}
+</style>
+</head>
+<body>
+
+<div class="wrap brand"><span class="stripes" aria-hidden="true"></span>TIGER Accounting Academy</div>
+<nav aria-label="Sections"><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="app"></main>
+<footer class="wrap">TIGER Accounting Academy is a practice tool for learning. Amounts are in Australian dollars and exercises ignore GST unless they say otherwise. Progress is saved only in this browser.</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const money=n=>(n<0?'-$':'$')+Math.abs(n).toLocaleString('en-AU',{maximumFractionDigits:2});
+const rand=(a,b,s=1)=>a+s*Math.floor(Math.random()*((b-a)/s+1));
+const pick=a=>a[rand(0,a.length-1)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rand(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const parseNum=s=>{const t=String(s).replace(/[$,%\s]/g,'');return t===''?NaN:Number(t)};
+const fb=(el,ok,msg)=>{el.innerHTML=`<div class="fb ${ok===true?'good':ok===false?'bad':''}" role="status">${msg}</div>`};
+
+/* ---------- saved progress ---------- */
+const mem={};
+const load=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):(mem[k]??d)}catch{return mem[k]??d}};
+const store=(k,v)=>{mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const stats=()=>load('tigerStats',{attempted:0,correct:0,bestExam:0});
+const record=ok=>{const s=stats();s.attempted++;if(ok)s.correct++;store('tigerStats',s)};
+
+/* ---------- question banks ---------- */
+const ACCOUNTS=['Cash','Accounts Receivable','Inventory','Prepaid Rent','Equipment','Accumulated Depreciation','Accounts Payable','Wages Payable','Interest Payable','Unearned Revenue','Bank Loan','Owner Capital','Drawings','Sales Revenue','Service Revenue','Cost of Goods Sold','Wages Expense','Rent Expense','Utilities Expense','Depreciation Expense','Interest Expense','Bad Debts Expense','Allowance for Doubtful Debts'];
+// [level, description with # for the amount, debit, credit, why]
+const JOURNALS=[
+[1,'The owner invests # cash into the business.','Cash','Owner Capital','Cash (asset) goes up, and so does the owner’s equity.'],
+[1,'The business buys equipment for # cash.','Equipment','Cash','One asset goes up and another goes down.'],
+[1,'The business makes a # sale on credit.','Accounts Receivable','Sales Revenue','The customer owes you, and the revenue is earned now.'],
+[1,'Wages of # are paid in cash.','Wages Expense','Cash','Expenses increase with a debit. Cash decreases with a credit.'],
+[1,'The business borrows # from the bank.','Cash','Bank Loan','Cash goes up and a liability is created.'],
+[1,'Rent of # for this month is paid in cash.','Rent Expense','Cash','This month’s rent is an expense.'],
+[1,'Stock costing # is bought on credit.','Inventory','Accounts Payable','You have more stock and owe the supplier.'],
+[1,'A customer pays # that they owed.','Cash','Accounts Receivable','No new revenue. One asset turns into another.'],
+[1,'The business pays a supplier # that it owed.','Accounts Payable','Cash','The liability and cash both go down.'],
+[1,'The owner takes # cash for personal use.','Drawings','Cash','Drawings reduce equity. They are not an expense.'],
+[2,'A client pays # in advance for work to be done next month.','Cash','Unearned Revenue','The work is not done yet, so you owe the client a service.'],
+[2,'Work worth #, paid for in advance, has now been completed.','Unearned Revenue','Service Revenue','The obligation is met, so revenue is recognised.'],
+[2,'Staff have earned # in wages that are unpaid at year end.','Wages Expense','Wages Payable','Accrual accounting records the expense when it is incurred.'],
+[2,'Depreciation of # is recorded on equipment.','Depreciation Expense','Accumulated Depreciation','Credit the contra-asset, not Equipment itself.'],
+[2,'Rent of # paid earlier in advance has now been used up.','Rent Expense','Prepaid Rent','The prepayment (asset) becomes an expense.'],
+[2,'An allowance of # is raised for debts that may not be collected.','Bad Debts Expense','Allowance for Doubtful Debts','The expense is matched to the period of the sales.'],
+[2,'A specific debt of # is written off against the existing allowance.','Allowance for Doubtful Debts','Accounts Receivable','The expense was already recorded when the allowance was raised.'],
+[2,'Interest of # has built up on a loan but is not yet paid.','Interest Expense','Interest Payable','Interest is an expense of the period it relates to.']];
+
+// ratios: each returns {q, ans, pct, why}
+const RATIOS=[
+()=>{const l=rand(10,40,2)*1000,a=l*pick([1.2,1.5,1.8,2,2.5]);return{q:`Current assets are ${money(a)} and current liabilities are ${money(l)}. What is the current ratio?`,ans:a/l,why:'Current assets ÷ current liabilities. Above 1 means short-term assets cover short-term debts.'}},
+()=>{const l=rand(10,30,2)*1000,q=l*pick([.8,1,1.25,1.5]),i=rand(4,20)*1000;return{q:`Current assets are ${money(q+i)}, which includes inventory of ${money(i)}. Current liabilities are ${money(l)}. What is the quick ratio?`,ans:q/l,why:'(Current assets − inventory) ÷ current liabilities. Inventory is left out because it may be slow to sell.'}},
+()=>{const a=rand(100,400,20)*1000,l=a*pick([.25,.35,.4,.55,.6]);return{q:`Total liabilities are ${money(l)} and total assets are ${money(a)}. What is the debt to assets ratio?`,ans:l/a,pct:true,why:'Total liabilities ÷ total assets. It shows how much of the business is funded by debt.'}},
+()=>{const s=rand(40,200,10)*1000,g=s*pick([.25,.3,.4,.45,.6]);return{q:`Sales are ${money(s)} and cost of goods sold is ${money(s-g)}. What is the gross profit margin?`,ans:g/s,pct:true,why:'(Sales − COGS) ÷ sales.'}},
+()=>{const s=rand(80,240,8)*1000,n=s*pick([.05,.08,.125,.15,.2]);return{q:`Revenue is ${money(s)} and net profit is ${money(n)}. What is the net profit margin?`,ans:n/s,pct:true,why:'Net profit ÷ revenue. It shows how many cents of each sales dollar are kept as profit.'}},
+()=>{const a=rand(100,400,20)*1000,n=a*pick([.06,.09,.12,.15]);return{q:`Net profit is ${money(n)} and total assets are ${money(a)}. What is the return on assets?`,ans:n/a,pct:true,why:'Net profit ÷ total assets.'}}];
+const ratioOK=(r,input)=>{const x=parseNum(input);if(Number.isNaN(x))return false;if(!r.pct)return Math.abs(x-r.ans)<=.005+1e-9;const p=String(input).includes('%')||Math.abs(x)>1?x/100:x;return Math.abs(p-r.ans)<=.0005+1e-9};
+const ratioShow=r=>r.pct?`${+(r.ans*100).toFixed(2)}% (${+r.ans.toFixed(4)})`:r.ans.toFixed(2);
+
+// university calculations: [topic, generator returning {q, ans, why}]
+const CALCS=[
+['Depreciation',()=>{const life=pick([4,5,8,10]),res=rand(2,8)*1000,c=res+life*rand(2,9)*1000;return{q:`A machine costs ${money(c)}, has a residual value of ${money(res)} and a useful life of ${life} years. What is the annual straight-line depreciation?`,ans:(c-res)/life,why:'(Cost − residual value) ÷ useful life.'}}],
+['Depreciation',()=>{const c=rand(20,80,5)*1000,r=pick([20,30,40]);return{q:`A vehicle costs ${money(c)} and is depreciated at ${r}% a year on the diminishing balance. What is the depreciation expense in year 2?`,ans:c*(1-r/100)*r/100,why:`Year 2 = (cost − year 1 depreciation) × ${r}%.`}}],
+['Bank reconciliation',()=>{const b=rand(80,200)*100,d=rand(5,30)*100,u=rand(5,40)*100;return{q:`The bank statement shows ${money(b)}. Deposits not yet credited by the bank total ${money(d)} and unpresented payments total ${money(u)}. What is the reconciled cash balance?`,ans:b+d-u,why:'Bank balance + outstanding deposits − unpresented payments.'}}],
+['Business combinations',()=>{const n=rand(300,800,10)*1000,g=rand(20,150,10)*1000;return{q:`A parent pays ${money(n+g)} for 100% of a subsidiary whose identifiable net assets have a fair value of ${money(n)}. What is the goodwill?`,ans:g,why:'Consideration paid − fair value of identifiable net assets.'}}],
+['Consolidations (BCVR)',()=>{const c=rand(100,300,10)*1000,u=rand(10,90,10)*1000;return{q:`At acquisition, a subsidiary’s land has a carrying amount of ${money(c)} and a fair value of ${money(c+u)}. With tax at 30%, what amount goes to the business combination valuation reserve?`,ans:u*.7,why:'The fair value increase net of deferred tax: increase × (1 − 30%).'}}],
+['Intragroup transactions',()=>{const c=rand(10,40,5)*1000,m=rand(5,20,5)*1000,h=pick([20,25,40,50]);return{q:`A parent sells inventory costing ${money(c)} to its subsidiary for ${money(c+m)}. At year end ${h}% is still on hand. What unrealised profit (before tax) must be eliminated?`,ans:m*h/100,why:'Only the profit on stock still held within the group is unrealised: total profit × % on hand.'}}],
+['Equity accounting',()=>{const cost=rand(100,400,10)*1000,sh=pick([20,25,30,40]),p=rand(40,200,20)*1000,d=rand(10,30,10)*1000;return{q:`An investor pays ${money(cost)} for ${sh}% of an associate. This year the associate earns ${money(p)} profit after tax and pays ${money(d)} in total dividends. What is the carrying amount of the investment at year end?`,ans:cost+(p-d)*sh/100,why:'Cost + share of profit − share of dividends.'}}],
+['Foreign currency',()=>{const usd=rand(2,12)*3000,[r1,r2]=pick([[.75,.6],[.6,.75],[.8,.75],[.75,.8]]),a=Math.round(usd/r1),b=Math.round(usd/r2);return{q:`You buy goods for US$${usd.toLocaleString('en-AU')} on credit when A$1 = US$${r1}, and pay when A$1 = US$${r2}. What is the exchange gain or loss in A$? Enter a loss as a negative number.`,ans:a-b,why:`You recorded ${money(a)} and paid ${money(b)}. Paying more A$ is a loss, paying less is a gain.`}}]];
+
+// [level, question, options (first is correct), explanation]
+const CONCEPTS=[
+[1,'Which of these is a liability?',['Money owed to a supplier','Money owed by a customer','Stock on the shelf','Rent paid this month'],'A liability is something the business owes.'],
+[1,'A business makes a profit but has less cash than before. What could explain this?',['Customers bought on credit and have not paid yet','Profit and cash are always equal, so it cannot happen','The owner invested more money','It received a bank loan'],'Revenue counts when earned, not when the cash arrives.'],
+[1,'Which statement shows what a business owns and owes on one date?',['Balance sheet','Income statement','Cash flow statement','Bank statement'],'The balance sheet is a snapshot at a point in time.'],
+[1,'Paying for equipment with cash is which type of cash flow?',['Investing','Operating','Financing','It is not a cash flow'],'Buying and selling long-term assets is investing.'],
+[1,'Total assets are $90,000 and liabilities are $35,000. Equity is:',['$55,000','$125,000','$35,000','$90,000'],'Equity = assets − liabilities.'],
+[2,'What is the business combination valuation reserve used for?',['Recognising a subsidiary’s fair value adjustments at acquisition','Calculating GST','Recording daily cash sales','Preparing a bank reconciliation'],'It captures the after-tax difference between fair value and carrying amount at acquisition.'],
+[2,'An intragroup sale of inventory still on hand at year end requires:',['Elimination of the unrealised profit','No adjustment','An increase in revenue','Extra depreciation'],'The group cannot make a profit by selling to itself.'],
+[2,'A derivative is generally measured at:',['Fair value','Historical cost only','The lower of cost and net realisable value','Face value only'],'Derivatives are measured at fair value under AASB 9.'],
+[2,'Equity accounting is generally used when an investor has:',['Significant influence','Control','No influence at all','Only a customer relationship'],'Control leads to consolidation. Significant influence leads to equity accounting.']];
+
+/* ---------- bookkeeper simulator ---------- */
+// [date, document, from, text, debit, credit, amount, why, askAmount]
+const SIM=[
+['1 Jun','Bank deposit slip','Harbour Bank','Deposit from A. Singh (owner) to open the shop account: $30,000.','Cash','Owner Capital',30000,'The owner’s money becomes capital.'],
+['2 Jun','Loan advice','Harbour Bank','Business loan of $10,000 at 6% a year paid into your account.','Cash','Bank Loan',10000,'Borrowing creates a liability, not revenue.'],
+['3 Jun','Paid invoice','FitOut Supplies','Shelving and workshop equipment, $12,000. Paid by bank transfer.','Equipment','Cash',12000,'Long-term items are assets.'],
+['4 Jun','Receipt','Jetty Street Properties','Rent for June, July and August paid in advance: $6,000.','Prepaid Rent','Cash',6000,'Rent paid ahead is an asset until it is used.'],
+['6 Jun','Supplier invoice','Wheelworks Wholesale','Skateboards and parts, $9,000. Payment due in 30 days.','Inventory','Accounts Payable',9000,'You have the stock but have not paid for it.'],
+['10 Jun','Till report','Point of sale','Cash sales for the week: $5,200.','Cash','Sales Revenue',5200,'Revenue is earned and cash received.'],
+['10 Jun','Stock report','Point of sale','Cost of the stock sold in those cash sales: $2,600.','Cost of Goods Sold','Inventory',2600,'The stock has left the shop, so it becomes an expense.'],
+['15 Jun','Sales invoice','Stripe Skate Co. to Bayview High','Class set of boards, $6,800. Payment due in 30 days.','Accounts Receivable','Sales Revenue',6800,'Revenue counts now, even though the school pays later.'],
+['15 Jun','Stock report','Point of sale','Cost of the boards delivered to Bayview High: $3,400.','Cost of Goods Sold','Inventory',3400,'Record the cost alongside the sale.'],
+['20 Jun','Pay run','Payroll','Wages paid to casual staff: $2,400.','Wages Expense','Cash',2400,'Wages are an expense.'],
+['24 Jun','Remittance advice','Bayview High','Part payment of your invoice: $2,000.','Cash','Accounts Receivable',2000,'The school owes you less. The sale was already recorded.'],
+['26 Jun','Payment confirmation','Harbour Bank','Paid Wheelworks Wholesale $5,000 off your account.','Accounts Payable','Cash',5000,'You owe the supplier less.'],
+['28 Jun','Note from the owner','A. Singh','“I took $1,000 from the account for a family holiday.”','Drawings','Cash',1000,'Personal spending is drawings, not a business expense.'],
+['30 Jun','Month-end adjustment','Your checklist','One month of the prepaid rent ($6,000 for three months) has been used. Work out the amount.','Rent Expense','Prepaid Rent',2000,'$6,000 ÷ 3 months.',true],
+['30 Jun','Month-end adjustment','Your checklist','Depreciate the $12,000 equipment: straight line, 5 years, no residual value. Record one month.','Depreciation Expense','Accumulated Depreciation',200,'$12,000 ÷ 5 years ÷ 12 months.',true],
+['30 Jun','Month-end adjustment','Your checklist','Staff worked shifts worth $600 that will be paid in July.','Wages Expense','Wages Payable',600,'The expense belongs to June.'],
+['30 Jun','Month-end adjustment','Your checklist','Record one month of interest on the $10,000 loan at 6% a year. It is not yet paid.','Interest Expense','Interest Payable',50,'$10,000 × 6% ÷ 12.',true]];
+
+const options=list=>'<option value="">Choose an account</option>'+list.map(a=>`<option>${a}</option>`).join('');
+function ledger(n){const L={};SIM.slice(0,n).forEach(t=>{(L[t[4]]??={d:[],c:[]}).d.push(t[6]);(L[t[5]]??={d:[],c:[]}).c.push(t[6])});return L}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const bal=(L,a)=>L[a]?sum(L[a].d)-sum(L[a].c):0;
+const table=rows=>`<div class="scroll"><table>${rows.map(([l,v,k])=>`<tr class="${k||''}"><td>${l}</td><td class="n">${v===''?'':money(v)}</td></tr>`).join('')}</table></div>`;
+
+function viewSim(el){
+ const n=Math.min(load('tigerSim',0),SIM.length),L=ledger(n),done=n===SIM.length;
+ const names=ACCOUNTS.filter(a=>L[a]);
+ let left;
+ if(!done){const t=SIM[n];left=`<p class="muted small">Document ${n+1} of ${SIM.length}</p><div class="doc"><header><span>${t[1]}</span><span>${t[0]} · ${t[2]}</span></header>${t[3]}</div>
+ <label for="sd">Debit</label><select id="sd">${options(ACCOUNTS)}</select><label for="sc">Credit</label><select id="sc">${options(ACCOUNTS)}</select><label for="sa">Amount ($)</label><input id="sa" inputmode="decimal" autocomplete="off"><div class="row"><button class="btn" id="post">Post entry</button></div><div id="sf"></div>`}
+ else{const sales=-bal(L,'Sales Revenue'),cogs=bal(L,'Cost of Goods Sold'),exp=['Wages Expense','Rent Expense','Depreciation Expense','Interest Expense'],te=sum(exp.map(a=>bal(L,a))),np=sales-cogs-te;
+ const ca=['Cash','Accounts Receivable','Inventory','Prepaid Rent'],cl=['Accounts Payable','Wages Payable','Interest Payable','Bank Loan'];
+ const assets=sum(ca.map(a=>bal(L,a)))+bal(L,'Equipment')+bal(L,'Accumulated Depreciation'),liab=-sum(cl.map(a=>bal(L,a))),eq=-bal(L,'Owner Capital')+np-bal(L,'Drawings');
+ left=`<div class="fb good">Month closed. Your entries built these statements.</div><h3>Income statement for June</h3>${table([['Sales revenue',sales],['Cost of goods sold',cogs],['Gross profit',sales-cogs,'tot'],...exp.map(a=>[a,bal(L,a)]),['Net profit',np,'tot']])}
+ <h3>Balance sheet at 30 June</h3>${table([['Assets','','sec'],...ca.map(a=>[a,bal(L,a)]),['Equipment',bal(L,'Equipment')],['Less accumulated depreciation',bal(L,'Accumulated Depreciation')],['Total assets',assets,'tot'],['Liabilities','','sec'],...cl.map(a=>[a,-bal(L,a)]),['Total liabilities',liab,'tot'],['Equity','','sec'],['Owner capital',-bal(L,'Owner Capital')],['Add net profit',np],['Less drawings',-bal(L,'Drawings')],['Total equity',eq,'tot'],['Total liabilities and equity',liab+eq,'tot']])}
+ <p><b>Think like an accountant:</b> the shop made ${money(np)} profit but holds ${money(bal(L,'Cash'))} cash. Where did the cash come from?</p>`}
+ const dr=sum(names.map(a=>Math.max(bal(L,a),0)));
+ el.innerHTML=`<h2>Your first month as a bookkeeper</h2><p class="muted">You keep the books for Stripe Skate Co., a new skate shop. Read each source document, record it, and watch the ledger build. Ignore GST.</p><div class="bar"><i style="width:${n/SIM.length*100}%"></i></div>
+ <div class="grid"><div class="card">${left}<div class="row"><button class="btn alt" id="again">Restart the month</button></div></div><div class="stack"><div class="card"><h3>Ledger</h3>${names.length?`<div class="tacc">${names.map(a=>`<div class="t"><h4>${a}</h4>${Array.from({length:Math.max(L[a].d.length,L[a].c.length)},(_,i)=>`<div><span>${L[a].d[i]?money(L[a].d[i]):''}</span><span>${L[a].c[i]?money(L[a].c[i]):''}</span></div>`).join('')}</div>`).join('')}</div>`:'<p class="muted">Your T-accounts appear here after your first entry.</p>'}</div>
+ ${names.length?`<div class="card"><h3>Trial balance</h3><div class="scroll"><table><tr><th>Account</th><th class="n">Debit</th><th class="n">Credit</th></tr>${names.filter(a=>bal(L,a)).map(a=>{const b=bal(L,a);return`<tr><td>${a}</td><td class="n">${b>0?money(b):''}</td><td class="n">${b<0?money(-b):''}</td></tr>`}).join('')}<tr class="tot"><td>Total</td><td class="n">${money(dr)}</td><td class="n">${money(dr)}</td></tr></table></div></div>`:''}</div></div>`;
+ let tries=0;
+ if(!done)$('post').onclick=()=>{const t=SIM[n],d=$('sd').value,c=$('sc').value,a=parseNum($('sa').value);
+  if(!d||!c||Number.isNaN(a))return fb($('sf'),null,'Choose both accounts and enter an amount.');
+  const ok=d===t[4]&&c===t[5]&&Math.abs(a-t[6])<.01;if(!tries)record(ok);tries++;
+  if(ok){store('tigerSim',n+1);viewSim(el);if(n+1<SIM.length)fb($('sf'),true,`Posted. ${t[7]}`);return}
+  const wrong=[d!==t[4]&&'debit account',c!==t[5]&&'credit account',Math.abs(a-t[6])>=.01&&'amount'].filter(Boolean).join(' and ');
+  fb($('sf'),false,`Check the ${wrong}.`+(tries>1?` Answer: debit ${t[4]}, credit ${t[5]}, ${money(t[6])}. ${t[7]}`:' Ask what the business gained and what it gave up or now owes.'))};
+ let armed=false;$('again').onclick=e=>{if(n&&!armed){armed=true;e.target.textContent='Press again to restart';return}store('tigerSim',0);viewSim(el)};
+}
+
+/* ---------- statements ---------- */
+// rows: ['s',heading] | [key,label] | ['=',key,label]
+const STATEMENTS={
+balance:{name:'Balance sheet',eq:'Assets = Liabilities + Equity',rows:[['s','Assets'],['cash','Cash'],['ar','Accounts Receivable'],['inv','Inventory'],['equip','Equipment'],['=','ta','Total Assets'],['s','Liabilities'],['ap','Accounts Payable'],['loan','Bank Loan'],['wp','Wages Payable'],['=','tl','Total Liabilities'],['s','Equity'],['cap','Owner Capital'],['re','Retained Earnings'],['=','te','Total Equity'],['=','tle','Total Liabilities + Equity']],
+ calc:a=>{const ta=a.cash+a.ar+a.inv+a.equip,tl=a.ap+a.loan+a.wp,te=a.cap+a.re;return{...a,ta,tl,te,tle:tl+te}},
+ make:()=>{const a={cash:rand(50,200)*100,ar:rand(10,90)*100,inv:rand(40,300)*100,equip:rand(150,400)*100,ap:rand(20,90)*100,loan:rand(80,150)*100,wp:rand(5,30)*100,cap:rand(100,200)*100};a.re=a.cash+a.ar+a.inv+a.equip-a.ap-a.loan-a.wp-a.cap;return{a,facts:[['Cash at bank',a.cash],['Customers owe the business',a.ar],['Stock on hand',a.inv],['Shop equipment',a.equip],['Owed to suppliers',a.ap],['Bank loan',a.loan],['Wages earned by staff but not yet paid',a.wp],['Invested by the owner',a.cap]],extra:'Retained earnings is the amount needed to make the sheet balance. It can be negative.',hint:'Assets are what the business owns or is owed. Liabilities are what it owes.'}}},
+income:{name:'Income statement',eq:'Revenue − Expenses = Net Profit',rows:[['s','Revenue'],['sales','Sales Revenue'],['serv','Service Revenue'],['=','tr','Total Revenue'],['s','Cost of Sales'],['cogs','Cost of Goods Sold'],['=','gp','Gross Profit'],['s','Expenses'],['wages','Wages'],['rent','Rent'],['util','Utilities'],['adv','Advertising'],['dep','Depreciation'],['=','tx','Total Expenses'],['=','np','Net Profit']],
+ calc:a=>{const tr=a.sales+a.serv,gp=tr-a.cogs,tx=a.wages+a.rent+a.util+a.adv+a.dep;return{...a,tr,gp,tx,np:gp-tx}},
+ make:()=>{const a={sales:rand(300,600)*100,serv:pick([0,rand(10,60)*100]),cogs:rand(100,250)*100,wages:rand(40,120)*100,rent:rand(15,50)*100,util:rand(3,15)*100,adv:rand(2,10)*100,dep:rand(2,15)*100};return{a,facts:[['Sales of goods',a.sales],...(a.serv?[['Fees for services',a.serv]]:[]),['Cost of the goods sold',a.cogs],['Wages',a.wages],['Rent',a.rent],['Electricity and water',a.util],['Advertising',a.adv],['Depreciation',a.dep],['Owner drawings (think carefully)',rand(5,30)*100]],extra:'',hint:'Gross profit comes before operating expenses. Drawings are not an expense.'}}},
+cashflow:{name:'Cash flow statement',eq:'Opening cash + Net cash flow = Closing cash. Enter amounts paid as positive numbers. Net totals can be negative.',rows:[['s','Operating Activities'],['rc','Received from customers'],['ps','Paid to suppliers'],['pw','Paid for wages'],['pr','Paid for rent'],['=','op','Net Operating Cash Flow'],['s','Investing Activities'],['eb','Paid for equipment'],['es','Received from sale of equipment'],['=','iv','Net Investing Cash Flow'],['s','Financing Activities'],['oc','Owner contribution'],['lp','Loan received'],['lr','Loan repaid'],['=','fin','Net Financing Cash Flow'],['s','Reconciliation'],['=','net','Net Change in Cash'],['open','Opening cash'],['=','close','Closing Cash']],
+ calc:a=>{const op=a.rc-a.ps-a.pw-a.pr,iv=a.es-a.eb,fin=a.oc+a.lp-a.lr,net=op+iv+fin;return{...a,op,iv,fin,net,close:a.open+net}},
+ make:()=>{const a={open:rand(30,90)*100,rc:rand(250,450)*100,ps:rand(80,160)*100,pw:rand(40,90)*100,pr:rand(15,40)*100,eb:rand(30,90)*100,es:pick([0,rand(5,30)*100]),oc:rand(10,100)*100,lp:pick([0,rand(30,80)*100]),lr:rand(5,30)*100};const f=[['Cash at the start of the month',a.open],['Cash from customers',a.rc],['Cash to suppliers',a.ps],['Wages paid',a.pw],['Rent paid',a.pr],['Equipment bought for cash',a.eb],['Old equipment sold for cash',a.es],['Money put in by the owner',a.oc],['New loan received',a.lp],['Loan repayment',a.lr]].filter(x=>x[1]);return{a,facts:f,extra:'',hint:'Day-to-day trading is operating, long-term assets are investing, owners and lenders are financing.'}}}};
+let stType='balance',stQ;
+function viewStatements(el,fresh){
+ const S=STATEMENTS[stType];if(fresh||!stQ)stQ={...S.make(),graded:false};
+ el.innerHTML=`<h2>Financial statement practice</h2><div class="row"><select id="stt" aria-label="Statement type" style="width:auto">${Object.entries(STATEMENTS).map(([k,v])=>`<option value="${k}" ${k===stType?'selected':''}>${v.name}</option>`).join('')}</select><button class="btn alt" id="stn">New scenario</button></div>
+ <div class="grid"><div class="card"><h3>The facts</h3><ul>${stQ.facts.map(([l,v])=>`<li>${l}: <b>${money(v)}</b></li>`).join('')}</ul><p>${stQ.extra}</p><p class="muted small">${S.eq}. Leave lines that do not apply blank.</p><div class="row"><button class="btn" id="stc">Check answers</button><button class="btn alt" id="sth">Hint</button><button class="btn alt" id="sts">Show solution</button></div><div id="stf"></div></div>
+ <div class="card"><div class="scroll"><table><tr><th>${S.name}</th><th class="n">Amount $</th><th>Mark</th></tr>${S.rows.map(r=>{if(r[0]==='s')return`<tr class="sec"><td colspan="3">${r[1]}</td></tr>`;const t=r[0]==='=',k=t?r[1]:r[0],l=t?r[2]:r[1];return`<tr class="${t?'tot':''}"><td><label for="x-${k}" style="margin:0">${l}</label></td><td><input id="x-${k}" data-k="${k}" inputmode="text" autocomplete="off"></td><td id="m-${k}"></td></tr>`}).join('')}</table></div></div></div>`;
+ const exp=S.calc({serv:0,es:0,lp:0,...stQ.a}),inputs=[...el.querySelectorAll('input[data-k]')];
+ $('stt').onchange=e=>{stType=e.target.value;viewStatements(el,true)};$('stn').onclick=()=>viewStatements(el,true);
+ $('sth').onclick=()=>fb($('stf'),null,stQ.hint);
+ $('sts').onclick=()=>{stQ.graded=true;inputs.forEach(i=>{i.value=exp[i.dataset.k];$('m-'+i.dataset.k).textContent=''});fb($('stf'),null,'Solution shown. This one does not count towards your score. Try a new scenario.')};
+ $('stc').onclick=()=>{if(inputs.every(i=>!i.value.trim()))return fb($('stf'),null,'Fill in some amounts first.');
+  let right=0,total=0;inputs.forEach(i=>{const e=exp[i.dataset.k],x=i.value.trim()?parseNum(i.value):0,m=$('m-'+i.dataset.k),ok=x===e;if(e===0&&!i.value.trim()){m.textContent='';return}total++;if(ok)right++;m.textContent=ok?'✓':'✗';m.style.color=ok?'var(--good)':'var(--bad)'});
+  const all=right===total;if(!stQ.graded){record(all);stQ.graded=true}fb($('stf'),all,all?'Every line is correct.':`${right} of ${total} lines correct. Fix the lines marked ✗ and check again.`)};
+}
+
+/* ---------- journals and ratios ---------- */
+let jLevel=1,jQ;
+function newJ(level){const q=pick(JOURNALS.filter(j=>j[0]===level&&(!jQ||j[1]!==jQ.t)));const amt=rand(3,90)*100;return{t:q[1],q:q[1].replace('#',money(amt)),d:q[2],c:q[3],amt,why:q[4]}}
+const jForm=()=>`<label for="jd">Debit</label><select id="jd">${options(ACCOUNTS)}</select><label for="jc">Credit</label><select id="jc">${options(ACCOUNTS)}</select><label for="ja">Amount ($)</label><input id="ja" inputmode="decimal" autocomplete="off">`;
+const jOK=q=>$('jd').value===q.d&&$('jc').value===q.c&&parseNum($('ja').value)===q.amt;
+const jAnswer=q=>`Debit ${q.d}, credit ${q.c}, ${money(q.amt)}. ${q.why}`;
+function viewJournals(el){
+ jQ=newJ(jLevel);let done=false;
+ el.innerHTML=`<h2>Journal entry drill</h2><div class="row"><select id="jl" aria-label="Level" style="width:auto"><option value="1">High school basics</option><option value="2" ${jLevel===2?'selected':''}>University adjustments</option></select></div><div class="grid"><div class="card"><p><b>${jQ.q}</b></p>${jForm()}<div class="row"><button class="btn" id="jk">Check entry</button><button class="btn alt" id="js">Show solution</button><button class="btn alt" id="jn">Next question</button></div><div id="jf"></div></div>
+ <div class="card"><h3>Debit and credit rules</h3><table><tr><th>Account type</th><th>Increase</th><th>Decrease</th></tr>${[['Asset','Debit','Credit'],['Expense','Debit','Credit'],['Drawings','Debit','Credit'],['Liability','Credit','Debit'],['Equity','Credit','Debit'],['Revenue','Credit','Debit']].map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table></div></div>`;
+ $('jl').onchange=e=>{jLevel=+e.target.value;viewJournals(el)};$('jn').onclick=()=>viewJournals(el);
+ $('jk').onclick=()=>{if(!$('jd').value||!$('jc').value||!$('ja').value)return fb($('jf'),null,'Choose both accounts and enter an amount.');const ok=jOK(jQ);if(!done){record(ok);done=true}fb($('jf'),ok,ok?'Correct. '+jQ.why:'Not yet. Try again, or show the solution.')};
+ $('js').onclick=()=>{done=true;fb($('jf'),null,jAnswer(jQ))};
+}
+function viewRatios(el){
+ const r=pick(RATIOS)();let done=false;
+ el.innerHTML=`<h2>Ratio analysis</h2><div class="grid"><div class="card"><p><b>${r.q}</b></p><label for="ra">Your answer ${r.pct?'(40% or 0.40)':'(to 2 decimal places)'}</label><input id="ra" autocomplete="off"><div class="row"><button class="btn" id="rk">Check</button><button class="btn alt" id="rs">Show solution</button><button class="btn alt" id="rn">Next question</button></div><div id="rf"></div></div>
+ <div class="card"><h3>Formulas</h3>${[['Current ratio','Current assets ÷ current liabilities'],['Quick ratio','(Current assets − inventory) ÷ current liabilities'],['Debt to assets','Total liabilities ÷ total assets'],['Gross margin','Gross profit ÷ sales'],['Net profit margin','Net profit ÷ revenue'],['Return on assets','Net profit ÷ total assets']].map(f=>`<p><b>${f[0]}</b><br>${f[1]}</p>`).join('')}</div></div>`;
+ $('rn').onclick=()=>viewRatios(el);
+ $('rk').onclick=()=>{if(Number.isNaN(parseNum($('ra').value)))return fb($('rf'),null,'Enter a number.');const ok=ratioOK(r,$('ra').value);if(!done){record(ok);done=true}fb($('rf'),ok,ok?'Correct. '+r.why:'Not yet. Try again, or show the solution.')};
+ $('rs').onclick=()=>{done=true;fb($('rf'),null,`${ratioShow(r)}. ${r.why}`)};
+}
+
+/* ---------- university extension ---------- */
+let topic='All topics';
+const choiceHTML=opts=>`<div class="choices">${opts.map(o=>`<button class="choice" aria-pressed="false">${o}</button>`).join('')}</div>`;
+function wireChoices(root,set){root.querySelectorAll('.choice').forEach(b=>b.onclick=()=>{root.querySelectorAll('.choice').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.textContent)})}
+const numOK=(input,ans)=>Math.abs(parseNum(input)-ans)<.51;
+function viewUni(el){
+ const topics=['All topics',...new Set(CALCS.map(c=>c[0]))];
+ const calc=pick(CALCS.filter(c=>topic==='All topics'||c[0]===topic)),q=calc[1](),mc=pick(CONCEPTS.filter(c=>c[0]===2));let d1=false,d2=false,sel=null;
+ el.innerHTML=`<h2>University extension</h2><p class="muted">Calculation and concept practice for financial and corporate accounting units.</p><div class="row"><select id="ut" aria-label="Topic" style="width:auto">${topics.map(t=>`<option ${t===topic?'selected':''}>${t}</option>`).join('')}</select><button class="btn alt" id="un">New questions</button></div>
+ <div class="grid"><div class="card"><p class="muted small">${calc[0]}</p><p><b>${q.q}</b></p><label for="ua">Your answer ($)</label><input id="ua" autocomplete="off"><div class="row"><button class="btn" id="uk">Check</button><button class="btn alt" id="us">Show working</button></div><div id="uf"></div></div>
+ <div class="card"><p class="muted small">Concept check</p><p><b>${mc[1]}</b></p><div id="mc">${choiceHTML(shuffle(mc[2]))}</div><div class="row"><button class="btn" id="mk">Check</button></div><div id="mf"></div></div></div>`;
+ $('ut').onchange=e=>{topic=e.target.value;viewUni(el)};$('un').onclick=()=>viewUni(el);
+ $('uk').onclick=()=>{if(Number.isNaN(parseNum($('ua').value)))return fb($('uf'),null,'Enter a number.');const ok=numOK($('ua').value,q.ans);if(!d1){record(ok);d1=true}fb($('uf'),ok,ok?'Correct. '+q.why:'Not yet. Try again, or show the working.')};
+ $('us').onclick=()=>{d1=true;fb($('uf'),null,`${money(q.ans)}. ${q.why}`)};
+ wireChoices($('mc'),v=>sel=v);
+ $('mk').onclick=()=>{if(sel===null)return fb($('mf'),null,'Pick an answer first.');const ok=sel===mc[2][0];if(!d2){record(ok);d2=true}fb($('mf'),ok,ok?'Correct. '+mc[3]:'Not quite. Try again.')};
+}
+
+/* ---------- exam ---------- */
+let exam=null;
+function buildExam(level){
+ const used=new Set(),uniq=(make,n)=>{const out=[];while(out.length<n){const q=make();if(!used.has(q.key)){used.add(q.key);out.push(q)}}return out};
+ const J=l=>()=>{jQ=null;const q=newJ(l);return{type:'j',key:q.t,q:q.q,j:q}};
+ const C=l=>()=>{const c=pick(CONCEPTS.filter(x=>x[0]===l));return{type:'c',key:c[1],q:c[1],opts:shuffle(c[2]),right:c[2][0],why:c[3]}};
+ const R=()=>{const i=rand(0,RATIOS.length-1),r=RATIOS[i]();return{type:'r',key:'r'+i,q:r.q,r}};
+ const U=()=>{const i=rand(0,CALCS.length-1),u=CALCS[i][1]();return{type:'u',key:'u'+i,q:u.q,u}};
+ const list=level===1?[...uniq(J(1),8),...uniq(C(1),4),...uniq(R,3)]:[...uniq(J(2),5),...uniq(C(2),3),...uniq(R,3),...uniq(U,4)];
+ return{level,list:shuffle(list),i:0,score:0,missed:[]};
+}
+function viewExam(el){
+ if(!exam){el.innerHTML=`<h2>Exam mode</h2><div class="card"><p>15 mixed questions with no hints. You get every answer explained at the end.</p><div class="row"><button class="btn gold" id="e1">Start high school exam</button><button class="btn gold" id="e2">Start university exam</button></div></div>`;
+  $('e1').onclick=()=>{exam=buildExam(1);viewExam(el)};$('e2').onclick=()=>{exam=buildExam(2);viewExam(el)};return}
+ if(exam.i>=exam.list.length){const pct=Math.round(exam.score/exam.list.length*100);if(!exam.saved){const s=stats();s.bestExam=Math.max(s.bestExam||0,pct);store('tigerStats',s);exam.saved=true}
+  el.innerHTML=`<h2>Exam result: ${pct}%</h2><p>You answered ${exam.score} of ${exam.list.length} correctly.</p>${exam.missed.length?`<div class="card"><h3>Review these</h3>${exam.missed.map(m=>`<p><b>${m.q}</b><br>Your answer: ${m.you}<br>${m.ans}</p>`).join('')}</div>`:'<div class="fb good">Full marks.</div>'}<div class="row"><button class="btn gold" id="ea">New exam</button></div>`;
+  $('ea').onclick=()=>{exam=null;viewExam(el)};return}
+ const e=exam.list[exam.i];let sel=null;
+ el.innerHTML=`<h2>Exam mode</h2><p class="muted">Question ${exam.i+1} of ${exam.list.length}</p><div class="bar"><i style="width:${exam.i/exam.list.length*100}%"></i></div><div class="card"><p><b>${e.q}</b></p>${e.type==='j'?jForm():e.type==='c'?`<div id="ec">${choiceHTML(e.opts)}</div>`:`<label for="en">${e.type==='r'?(e.r.pct?'Answer (percentage or decimal)':'Answer (2 decimal places)'):'Answer ($)'}</label><input id="en" autocomplete="off">`}<div class="row"><button class="btn" id="eb">Submit answer</button><button class="btn alt" id="eq">Quit exam</button></div><div id="ef"></div></div>`;
+ if(e.type==='c')wireChoices($('ec'),v=>sel=v);
+ $('eq').onclick=()=>{exam=null;viewExam(el)};
+ $('eb').onclick=()=>{let ok,you,ans;
+  if(e.type==='j'){if(!$('jd').value||!$('jc').value||!$('ja').value)return fb($('ef'),null,'Complete all three fields.');ok=jOK(e.j);you=`Dr ${$('jd').value}, Cr ${$('jc').value}, ${$('ja').value}`;ans=jAnswer(e.j)}
+  else if(e.type==='c'){if(sel===null)return fb($('ef'),null,'Pick an answer.');ok=sel===e.right;you=sel;ans=`Correct answer: ${e.right}. ${e.why}`}
+  else{you=$('en').value;if(Number.isNaN(parseNum(you)))return fb($('ef'),null,'Enter a number.');you=String(parseNum(you))+(you.includes('%')?'%':'');ok=e.type==='r'?ratioOK(e.r,$('en').value):numOK($('en').value,e.u.ans);ans=e.type==='r'?`Correct answer: ${ratioShow(e.r)}. ${e.r.why}`:`Correct answer: ${money(e.u.ans)}. ${e.u.why}`}
+  record(ok);if(ok)exam.score++;else exam.missed.push({q:e.q,you,ans});exam.i++;viewExam(el)};
+}
+
+/* ---------- lessons ---------- */
+const SORT=[['Cash at bank','Asset'],['Bank loan','Liability'],['Sales','Revenue'],['Wages','Expense'],['Owner’s investment','Equity'],['Stock on the shelf','Asset'],['Money owed to suppliers','Liability'],['Electricity bill used this month','Expense'],['Delivery van','Asset'],['Fees earned from clients','Revenue'],['Money owed by customers','Asset'],['Wages not yet paid','Liability']];
+function viewLearn(el){
+ let item=pick(SORT),done=false;
+ el.innerHTML=`<h2>Lessons</h2><div class="grid"><div class="card">
+ <details open><summary>1. The accounting equation</summary><p><b>Assets = Liabilities + Equity.</b> Everything a business owns was paid for with borrowed money or the owner’s money. Every transaction keeps both sides equal.</p><p>Example: borrow $5,000. Cash (asset) rises $5,000 and the loan (liability) rises $5,000.</p></details>
+ <details><summary>2. Debits and credits</summary><p>Debit means the left side of an account and credit means the right. Neither means good or bad. Debits increase assets, expenses and drawings. Credits increase liabilities, equity and revenue. Every entry has equal debits and credits.</p></details>
+ <details><summary>3. The three statements</summary><p>The <b>income statement</b> shows profit over a period. The <b>balance sheet</b> shows what is owned and owed on one date. The <b>cash flow statement</b> shows where cash came from and went.</p></details>
+ <details><summary>4. Profit is not cash</summary><p>Under accrual accounting, revenue is recorded when earned and expenses when incurred, whenever the money moves. A growing business can be profitable and still run out of cash.</p></details>
+ <details><summary>5. Reading ratios</summary><p>A ratio means little on its own. Compare it with last year, with a similar business, or with a target, then ask why it changed.</p></details>
+ <details><summary>Where accounting can lead</summary><p>Common paths include audit, tax, management accounting, financial analysis, advisory and running your own business. In Australia, graduates often go on to study with CPA Australia or Chartered Accountants ANZ.</p><p>At school, subjects such as Business Studies, Economics and maths are useful preparation. Check each university’s entry requirements.</p></details></div>
+ <div class="card"><h3>Quick sort</h3><p class="muted">Which type of account is this?</p><p style="font:700 22px var(--head)" id="si">${item[0]}</p><div class="row" id="sb">${['Asset','Liability','Equity','Revenue','Expense'].map(t=>`<button class="btn alt">${t}</button>`).join('')}</div><div id="sf"></div></div></div>`;
+ $('sb').querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.textContent===item[1];if(!done){record(ok);done=true}if(!ok)return fb($('sf'),false,'Not that one. Try again.');const was=item;item=pick(SORT.filter(s=>s!==was));done=false;$('si').textContent=item[0];fb($('sf'),true,`${was[0]}: ${was[1]}. Here is the next one.`)});
+}
+
+/* ---------- home ---------- */
+function viewHome(el){
+ const s=stats(),n=Math.min(load('tigerSim',0),SIM.length);
+ const MOVES=[['Owner invests $5,000',5000,0,5000],['Borrow $2,000',2000,2000,0],['Buy $1,000 stock on credit',1000,1000,0],['Pay $500 wages',-500,0,-500]];
+ let A=10000,L=4000,E=6000;
+ el.innerHTML=`<div class="hero"><div><h1>Learn accounting by doing the job.</h1><p>Record real-world style documents, build financial statements and test yourself with instant feedback. Made for high school students exploring accounting and university students sharpening it.</p><div class="row"><a class="btn gold" href="#job">${n&&n<SIM.length?'Continue your bookkeeping month':'Start your first bookkeeping job'}</a><a class="btn alt" href="#lessons">I am new to accounting</a></div></div>
+ <div class="card"><h3>Try it: the books always balance</h3><div class="eq" aria-live="polite"><div>Assets<b id="qa"></b></div><span>=</span><div>Liabilities<b id="ql"></b></div><span>+</span><div>Equity<b id="qe"></b></div></div><div class="row" id="moves">${MOVES.map(m=>`<button class="btn alt">${m[0]}</button>`).join('')}</div><p class="muted small" id="qn">Press a transaction and watch which parts move.</p></div></div>
+ <div class="three">${[['job','Bookkeeper simulator','Source documents to ledger, trial balance and statements.'],['statements','Statement practice','Fresh balance sheet, income and cash flow scenarios.'],['journals','Journal drill','Basics for school, adjustments for university.'],['ratios','Ratio analysis','Calculate and interpret with new numbers each time.'],['uni','University extension','Consolidations, equity accounting, foreign currency and more.'],['exam','Exam mode','15 mixed questions with a full review.']].map(c=>`<a class="card" href="#${c[0]}"><h3>${c[1]}</h3><p class="muted">${c[2]}</p></a>`).join('')}</div>
+ <h2 style="margin-top:30px">Your progress</h2><div class="card"><div class="three stat"><div>Questions attempted<b>${s.attempted}</b></div><div>Right first time<b>${s.attempted?Math.round(s.correct/s.attempted*100):0}%</b></div><div>Best exam<b>${s.bestExam||0}%</b></div></div><p style="margin-top:12px">Bookkeeping month: ${n} of ${SIM.length} documents</p><div class="bar"><i style="width:${n/SIM.length*100}%"></i></div><div class="row"><button class="btn alt" id="rst">Reset progress</button></div></div>`;
+ const paint=()=>{$('qa').textContent=money(A);$('ql').textContent=money(L);$('qe').textContent=money(E)};paint();
+ $('moves').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{const m=MOVES[i];A+=m[1];L+=m[2];E+=m[3];paint();$('qn').textContent=`${m[0]}: assets ${m[1]>0?'up':'down'} ${money(Math.abs(m[1]))}, ${m[2]?'liabilities':'equity'} ${(m[2]||m[3])>0?'up':'down'} ${money(Math.abs(m[2]||m[3]))}.`});
+ let armed=false;$('rst').onclick=e=>{if(!armed){armed=true;e.target.textContent='Press again to erase all progress';return}store('tigerStats',{attempted:0,correct:0,bestExam:0});store('tigerSim',0);viewHome(el)};
+}
+
+/* ---------- router ---------- */
+const VIEWS={home:['Home',viewHome],lessons:['Lessons',viewLearn],job:['Bookkeeper job',viewSim],statements:['Statements',viewStatements],journals:['Journals',viewJournals],ratios:['Ratios',viewRatios],uni:['University',viewUni],exam:['Exam',viewExam]};
+function route(){const k=VIEWS[location.hash.slice(1)]?location.hash.slice(1):'home';
+ $('nav').innerHTML=Object.entries(VIEWS).map(([id,v])=>`<a href="#${id}" ${id===k?'aria-current="page"':''}>${v[0]}</a>`).join('');
+ VIEWS[k][1]($('app'));window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
